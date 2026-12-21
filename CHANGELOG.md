@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.2](https://github.com/bau-steinchen/bau.steinchen-utilities/compare/v0.0.1...v0.0.2) (2026-12-21)
+
+
+### Features
+
+* stand stadium seats on top of blocks ([#5](https://github.com/bau-steinchen/bau.steinchen-utilities/issues/5)) ([761866c](https://github.com/bau-steinchen/bau.steinchen-utilities/commit/761866c20d13d8fbc38d7c986988a9c407229d1a8b153ddd680e7bed87074d5f))
+
 ## 0.0.1 (2026-12-21)
 
 
