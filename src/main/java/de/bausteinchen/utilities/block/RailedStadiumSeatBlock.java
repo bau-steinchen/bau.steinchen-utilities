@@ -26,15 +26,18 @@ public class RailedStadiumSeatBlock extends StadiumSeatBlock {
     static {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             RAILING_SHAPES.put(facing, Shapes.or(
-                    box(facing, 1, 10, 14, 3, 28, 16),    // left post
-                    box(facing, 13, 10, 14, 15, 28, 16),  // right post
-                    box(facing, 1, 26, 14, 15, 28, 16))); // top bar
+                    box(facing, 1, 10, 14, 3, 24, 16),    // left post
+                    box(facing, 13, 10, 14, 15, 24, 16),  // right post
+                    box(facing, 1, 22, 14, 15, 24, 16))); // top bar
             RAILING_COLLISION_SHAPES.put(facing, box(facing, 0, 0, 14, 16, 24, 16));
         }
     }
 
+    private final Map<BlockState, VoxelShape> collisionShapes;
+
     public RailedStadiumSeatBlock(Properties properties) {
         super(properties);
+        collisionShapes = precompute(state -> RAILING_COLLISION_SHAPES.get(state.getValue(FACING)));
     }
 
     @Override
@@ -43,13 +46,13 @@ public class RailedStadiumSeatBlock extends StadiumSeatBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return Shapes.or(super.getShape(state, level, pos, context), RAILING_SHAPES.get(state.getValue(FACING)));
+    protected VoxelShape computeShape(BlockState state) {
+        return Shapes.or(super.computeShape(state), RAILING_SHAPES.get(state.getValue(FACING)));
     }
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos,
             CollisionContext context) {
-        return RAILING_COLLISION_SHAPES.get(state.getValue(FACING));
+        return collisionShapes.get(state);
     }
 }
