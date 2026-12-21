@@ -20,8 +20,11 @@ import net.minecraft.world.phys.Vec3;
  * or the seat block is gone.
  */
 public class SeatEntity extends Entity {
-    /** Height of the rider's attachment point above the block's bottom, in blocks. */
-    private static final double SEAT_HEIGHT = 0.5;
+    /**
+     * Height of the rider's attachment point above this entity, in blocks.
+     * Kept small so the entity itself stays inside the seat block even for lowered floor seats.
+     */
+    public static final double SEAT_HEIGHT = 2.0 / 16.0;
 
     public SeatEntity(EntityType<? extends SeatEntity> type, Level level) {
         super(type, level);
