@@ -5,6 +5,7 @@ Minecraft 1.21.1 (NeoForge) mod with extra blocks for building and decorating.
 ## Blocks
 
 - **Stadium Seat**: folding seat mounted on the side of a block. Players walk through it; right-click to fold it down and sit.
+- **Railed Stadium Seat**: the same seat with a railing behind it. The railing blocks movement like a fence.
 
 ## Building
 

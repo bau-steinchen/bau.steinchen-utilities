@@ -1,5 +1,6 @@
 package de.bausteinchen.utilities;
 
+import de.bausteinchen.utilities.block.RailedStadiumSeatBlock;
 import de.bausteinchen.utilities.block.StadiumSeatBlock;
 import de.bausteinchen.utilities.entity.SeatEntity;
 import net.minecraft.core.registries.Registries;
@@ -30,6 +31,17 @@ public final class Registration {
                     .noCollission()));
 
     public static final DeferredItem<BlockItem> STADIUM_SEAT_ITEM = ITEMS.registerSimpleBlockItem(STADIUM_SEAT);
+
+    /** Seat with a railing behind it; unlike the plain seat the railing has collision. */
+    public static final DeferredBlock<RailedStadiumSeatBlock> RAILED_STADIUM_SEAT = BLOCKS.register("railed_stadium_seat",
+            () -> new RailedStadiumSeatBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .strength(1.0F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()));
+
+    public static final DeferredItem<BlockItem> RAILED_STADIUM_SEAT_ITEM =
+            ITEMS.registerSimpleBlockItem(RAILED_STADIUM_SEAT);
 
     /** Invisible entity a player rides while sitting on a seat block. */
     public static final DeferredHolder<EntityType<?>, EntityType<SeatEntity>> SEAT = ENTITY_TYPES.register("seat",

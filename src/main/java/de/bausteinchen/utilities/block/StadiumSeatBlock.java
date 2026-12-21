@@ -144,7 +144,7 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
     }
 
     /** Creates a box from pixel coordinates given for a north facing seat, rotated to the given facing. */
-    private static VoxelShape box(Direction facing, double x1, double y1, double z1, double x2, double y2, double z2) {
+    protected static VoxelShape box(Direction facing, double x1, double y1, double z1, double x2, double y2, double z2) {
         return switch (facing) {
             case SOUTH -> Block.box(16 - x2, y1, 16 - z2, 16 - x1, y2, 16 - z1);
             case EAST -> Block.box(16 - z2, y1, x1, 16 - z1, y2, x2);

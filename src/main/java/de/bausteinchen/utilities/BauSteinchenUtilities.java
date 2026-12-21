@@ -17,6 +17,7 @@ public class BauSteinchenUtilities {
     private static void addCreativeTabItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(Registration.STADIUM_SEAT_ITEM.get());
+            event.accept(Registration.RAILED_STADIUM_SEAT_ITEM.get());
         }
     }
 }

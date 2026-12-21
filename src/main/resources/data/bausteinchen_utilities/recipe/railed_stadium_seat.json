@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    {
+      "item": "bausteinchen_utilities:stadium_seat"
+    },
+    {
+      "item": "minecraft:iron_bars"
+    }
+  ],
+  "result": {
+    "id": "bausteinchen_utilities:railed_stadium_seat",
+    "count": 1
+  }
+}
