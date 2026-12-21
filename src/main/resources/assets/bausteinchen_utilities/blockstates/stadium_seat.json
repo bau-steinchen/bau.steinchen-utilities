@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,half=bottom,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat"
+    },
+    "facing=north,half=bottom,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded"
+    },
+    "facing=north,half=top,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat_top"
+    },
+    "facing=north,half=top,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded_top"
+    },
+    "facing=east,half=bottom,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat",
+      "y": 90
+    },
+    "facing=east,half=bottom,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded",
+      "y": 90
+    },
+    "facing=east,half=top,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat_top",
+      "y": 90
+    },
+    "facing=east,half=top,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded_top",
+      "y": 90
+    },
+    "facing=south,half=bottom,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat",
+      "y": 180
+    },
+    "facing=south,half=bottom,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded",
+      "y": 180
+    },
+    "facing=south,half=top,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat_top",
+      "y": 180
+    },
+    "facing=south,half=top,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded_top",
+      "y": 180
+    },
+    "facing=west,half=bottom,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat",
+      "y": 270
+    },
+    "facing=west,half=bottom,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded",
+      "y": 270
+    },
+    "facing=west,half=top,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat_top",
+      "y": 270
+    },
+    "facing=west,half=top,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded_top",
+      "y": 270
+    }
+  }
+}
