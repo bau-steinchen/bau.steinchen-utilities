@@ -1,0 +1,155 @@
+package de.bausteinchen.utilities.block;
+
+import com.mojang.serialization.MapCodec;
+import de.bausteinchen.utilities.Registration;
+import de.bausteinchen.utilities.entity.SeatEntity;
+import java.util.EnumMap;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * Folding stadium seat that is mounted on the side of a block.
+ * It is folded up by default, has no collision and unfolds while a player sits on it.
+ * FACING is the direction a seated player looks at; the wall is behind the seat.
+ */
+public class StadiumSeatBlock extends HorizontalDirectionalBlock {
+    public static final MapCodec<StadiumSeatBlock> CODEC = simpleCodec(StadiumSeatBlock::new);
+    public static final BooleanProperty UNFOLDED = BooleanProperty.create("unfolded");
+
+    /** How far the sitting player is moved from the block center towards the wall. */
+    private static final double SIT_OFFSET_TO_WALL = 0.15;
+
+    // Hit boxes, defined for a seat facing north (wall on the south side).
+    private static final Map<Direction, VoxelShape> FOLDED_SHAPES = new EnumMap<>(Direction.class);
+    private static final Map<Direction, VoxelShape> UNFOLDED_SHAPES = new EnumMap<>(Direction.class);
+
+    static {
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            VoxelShape frame = Shapes.or(
+                    box(facing, 1, 5, 14, 15, 16, 16),   // backrest
+                    box(facing, 0, 4, 10, 1, 9, 16),     // left hinge bracket
+                    box(facing, 15, 4, 10, 16, 9, 16));  // right hinge bracket
+            FOLDED_SHAPES.put(facing, Shapes.or(frame, box(facing, 1, 4, 12, 15, 14, 14)));
+            UNFOLDED_SHAPES.put(facing, Shapes.or(frame, box(facing, 1, 6, 2, 15, 8, 14)));
+        }
+    }
+
+    public StadiumSeatBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(UNFOLDED, false));
+    }
+
+    @Override
+    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING, UNFOLDED);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return (state.getValue(UNFOLDED) ? UNFOLDED_SHAPES : FOLDED_SHAPES).get(state.getValue(FACING));
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        // Same approach as wall torches: attach to the wall the player looks at.
+        for (Direction direction : context.getNearestLookingDirections()) {
+            if (direction.getAxis().isHorizontal()) {
+                BlockState state = defaultBlockState().setValue(FACING, direction.getOpposite());
+                if (state.canSurvive(context.getLevel(), context.getClickedPos())) {
+                    return state;
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        Direction facing = state.getValue(FACING);
+        BlockPos wallPos = pos.relative(facing.getOpposite());
+        return level.getBlockState(wallPos).isFaceSturdy(level, wallPos, facing);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
+            LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (direction == state.getValue(FACING).getOpposite() && !state.canSurvive(level, pos)) {
+            return Blocks.AIR.defaultBlockState();
+        }
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+            BlockHitResult hitResult) {
+        boolean occupied = !level.getEntitiesOfClass(SeatEntity.class, new AABB(pos)).isEmpty();
+        if (occupied || player.isPassenger()) {
+            return InteractionResult.PASS;
+        }
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+
+        Direction facing = state.getValue(FACING);
+        SeatEntity seat = new SeatEntity(Registration.SEAT.get(), level);
+        seat.setPos(
+                pos.getX() + 0.5 - facing.getStepX() * SIT_OFFSET_TO_WALL,
+                pos.getY(),
+                pos.getZ() + 0.5 - facing.getStepZ() * SIT_OFFSET_TO_WALL);
+        seat.setYRot(facing.toYRot());
+        level.addFreshEntity(seat);
+
+        player.startRiding(seat);
+        player.setYRot(facing.toYRot());
+        player.setYHeadRot(facing.toYRot());
+        setUnfolded(level, pos, state, true);
+        return InteractionResult.CONSUME;
+    }
+
+    /** Folds the seat up or down and plays a matching sound. */
+    public static void setUnfolded(Level level, BlockPos pos, BlockState state, boolean unfolded) {
+        if (state.getValue(UNFOLDED) == unfolded) {
+            return;
+        }
+        level.setBlock(pos, state.setValue(UNFOLDED, unfolded), Block.UPDATE_ALL);
+        level.playSound(null, pos,
+                unfolded ? SoundEvents.IRON_TRAPDOOR_OPEN : SoundEvents.IRON_TRAPDOOR_CLOSE,
+                SoundSource.BLOCKS, 0.6F, 1.2F);
+    }
+
+    /** Creates a box from pixel coordinates given for a north facing seat, rotated to the given facing. */
+    private static VoxelShape box(Direction facing, double x1, double y1, double z1, double x2, double y2, double z2) {
+        return switch (facing) {
+            case SOUTH -> Block.box(16 - x2, y1, 16 - z2, 16 - x1, y2, 16 - z1);
+            case EAST -> Block.box(16 - z2, y1, x1, 16 - z1, y2, x2);
+            case WEST -> Block.box(z1, y1, 16 - x2, z2, y2, 16 - x1);
+            default -> Block.box(x1, y1, z1, x2, y2, z2);
+        };
+    }
+}
