@@ -15,6 +15,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * Stadium seat with a railing behind the backrest.
  * The seat itself can still be walked through, but the railing collides like a fence (1.5 blocks high).
+ * The railing is the same height for floor seats, which are lowered (see {@link StadiumSeatBlock}).
  */
 public class RailedStadiumSeatBlock extends StadiumSeatBlock {
     public static final MapCodec<RailedStadiumSeatBlock> CODEC = simpleCodec(RailedStadiumSeatBlock::new);
@@ -22,6 +23,7 @@ public class RailedStadiumSeatBlock extends StadiumSeatBlock {
     // Shapes, defined for a seat facing north (wall on the south side).
     private static final Map<Direction, VoxelShape> RAILING_SHAPES = new EnumMap<>(Direction.class);
     private static final Map<Direction, VoxelShape> RAILING_COLLISION_SHAPES = new EnumMap<>(Direction.class);
+    private static final Map<Direction, VoxelShape> FLOOR_RAILING_COLLISION_SHAPES = new EnumMap<>(Direction.class);
 
     static {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
@@ -30,6 +32,8 @@ public class RailedStadiumSeatBlock extends StadiumSeatBlock {
                     box(facing, 13, 10, 14, 15, 24, 16),  // right post
                     box(facing, 1, 22, 14, 15, 24, 16))); // top bar
             RAILING_COLLISION_SHAPES.put(facing, box(facing, 0, 0, 14, 16, 24, 16));
+            // Floor seats are lowered by 6 px; the taller box keeps the railing 1.5 blocks high.
+            FLOOR_RAILING_COLLISION_SHAPES.put(facing, box(facing, 0, 0, 14, 16, 30, 16));
         }
     }
 
@@ -37,7 +41,9 @@ public class RailedStadiumSeatBlock extends StadiumSeatBlock {
 
     public RailedStadiumSeatBlock(Properties properties) {
         super(properties);
-        collisionShapes = precompute(state -> RAILING_COLLISION_SHAPES.get(state.getValue(FACING)));
+        collisionShapes = precompute(state -> (state.getValue(FLOOR)
+                ? FLOOR_RAILING_COLLISION_SHAPES
+                : RAILING_COLLISION_SHAPES).get(state.getValue(FACING)));
     }
 
     @Override

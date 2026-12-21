@@ -8,7 +8,7 @@ Minecraft 1.21.1 (NeoForge) mod with extra blocks for building and decorating.
 - **Railed Stadium Seat**: the same seat with a railing behind it. The railing blocks movement like a fence.
 
 Aiming at the upper half of a wall places a seat half a block higher, for flatter stands built with slabs.
-Clicking the top of a block stands a seat on it (on two small feet), facing you.
+Clicking the top of a block stands a seat on it, facing you. Seats work on any block (also slopes and other partial blocks) and stay when the block they were placed on is replaced.
 
 ## Building
 
