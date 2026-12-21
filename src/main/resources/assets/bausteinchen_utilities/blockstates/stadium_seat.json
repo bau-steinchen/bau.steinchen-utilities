@@ -1,63 +1,123 @@
 {
   "variants": {
-    "facing=north,half=bottom,unfolded=false": {
+    "facing=north,floor=false,half=bottom,unfolded=false": {
       "model": "bausteinchen_utilities:block/stadium_seat"
     },
-    "facing=north,half=bottom,unfolded=true": {
+    "facing=north,floor=false,half=bottom,unfolded=true": {
       "model": "bausteinchen_utilities:block/stadium_seat_unfolded"
     },
-    "facing=north,half=top,unfolded=false": {
+    "facing=north,floor=false,half=top,unfolded=false": {
       "model": "bausteinchen_utilities:block/stadium_seat_top"
     },
-    "facing=north,half=top,unfolded=true": {
+    "facing=north,floor=false,half=top,unfolded=true": {
       "model": "bausteinchen_utilities:block/stadium_seat_unfolded_top"
     },
-    "facing=east,half=bottom,unfolded=false": {
+    "facing=north,floor=true,half=bottom,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat_floor"
+    },
+    "facing=north,floor=true,half=bottom,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded_floor"
+    },
+    "facing=north,floor=true,half=top,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat_floor"
+    },
+    "facing=north,floor=true,half=top,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded_floor"
+    },
+    "facing=east,floor=false,half=bottom,unfolded=false": {
       "model": "bausteinchen_utilities:block/stadium_seat",
       "y": 90
     },
-    "facing=east,half=bottom,unfolded=true": {
+    "facing=east,floor=false,half=bottom,unfolded=true": {
       "model": "bausteinchen_utilities:block/stadium_seat_unfolded",
       "y": 90
     },
-    "facing=east,half=top,unfolded=false": {
+    "facing=east,floor=false,half=top,unfolded=false": {
       "model": "bausteinchen_utilities:block/stadium_seat_top",
       "y": 90
     },
-    "facing=east,half=top,unfolded=true": {
+    "facing=east,floor=false,half=top,unfolded=true": {
       "model": "bausteinchen_utilities:block/stadium_seat_unfolded_top",
       "y": 90
     },
-    "facing=south,half=bottom,unfolded=false": {
+    "facing=east,floor=true,half=bottom,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat_floor",
+      "y": 90
+    },
+    "facing=east,floor=true,half=bottom,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded_floor",
+      "y": 90
+    },
+    "facing=east,floor=true,half=top,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat_floor",
+      "y": 90
+    },
+    "facing=east,floor=true,half=top,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded_floor",
+      "y": 90
+    },
+    "facing=south,floor=false,half=bottom,unfolded=false": {
       "model": "bausteinchen_utilities:block/stadium_seat",
       "y": 180
     },
-    "facing=south,half=bottom,unfolded=true": {
+    "facing=south,floor=false,half=bottom,unfolded=true": {
       "model": "bausteinchen_utilities:block/stadium_seat_unfolded",
       "y": 180
     },
-    "facing=south,half=top,unfolded=false": {
+    "facing=south,floor=false,half=top,unfolded=false": {
       "model": "bausteinchen_utilities:block/stadium_seat_top",
       "y": 180
     },
-    "facing=south,half=top,unfolded=true": {
+    "facing=south,floor=false,half=top,unfolded=true": {
       "model": "bausteinchen_utilities:block/stadium_seat_unfolded_top",
       "y": 180
     },
-    "facing=west,half=bottom,unfolded=false": {
+    "facing=south,floor=true,half=bottom,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat_floor",
+      "y": 180
+    },
+    "facing=south,floor=true,half=bottom,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded_floor",
+      "y": 180
+    },
+    "facing=south,floor=true,half=top,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat_floor",
+      "y": 180
+    },
+    "facing=south,floor=true,half=top,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded_floor",
+      "y": 180
+    },
+    "facing=west,floor=false,half=bottom,unfolded=false": {
       "model": "bausteinchen_utilities:block/stadium_seat",
       "y": 270
     },
-    "facing=west,half=bottom,unfolded=true": {
+    "facing=west,floor=false,half=bottom,unfolded=true": {
       "model": "bausteinchen_utilities:block/stadium_seat_unfolded",
       "y": 270
     },
-    "facing=west,half=top,unfolded=false": {
+    "facing=west,floor=false,half=top,unfolded=false": {
       "model": "bausteinchen_utilities:block/stadium_seat_top",
       "y": 270
     },
-    "facing=west,half=top,unfolded=true": {
+    "facing=west,floor=false,half=top,unfolded=true": {
       "model": "bausteinchen_utilities:block/stadium_seat_unfolded_top",
+      "y": 270
+    },
+    "facing=west,floor=true,half=bottom,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat_floor",
+      "y": 270
+    },
+    "facing=west,floor=true,half=bottom,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded_floor",
+      "y": 270
+    },
+    "facing=west,floor=true,half=top,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_seat_floor",
+      "y": 270
+    },
+    "facing=west,floor=true,half=top,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_seat_unfolded_floor",
       "y": 270
     }
   }

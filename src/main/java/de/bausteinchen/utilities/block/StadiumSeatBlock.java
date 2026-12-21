@@ -38,6 +38,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * It is folded up by default, has no collision and unfolds while a player sits on it.
  * FACING is the direction a seated player looks at; the wall is behind the seat.
  * HALF TOP raises the seat by half a block, chosen by where the player aims when placing it.
+ * FLOOR stands the seat on top of a block (on two feet) instead of mounting it on a wall.
  */
 public class StadiumSeatBlock extends HorizontalDirectionalBlock {
     public static final MapCodec<StadiumSeatBlock> CODEC = simpleCodec(StadiumSeatBlock::new);
@@ -45,6 +46,9 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
 
     /** Upper half: the seat is raised by half a block, for flatter stands built from slabs. */
     public static final EnumProperty<Half> HALF = BlockStateProperties.HALF;
+
+    /** Placed on top of a block instead of on a wall: the seat stands on two feet. */
+    public static final BooleanProperty FLOOR = BooleanProperty.create("floor");
 
     /** How far the sitting player is moved from the block center towards the wall. */
     private static final double SIT_OFFSET_TO_WALL = 0.15;
@@ -64,6 +68,16 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
         }
     }
 
+    private static final Map<Direction, VoxelShape> FEET_SHAPES = new EnumMap<>(Direction.class);
+
+    static {
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            FEET_SHAPES.put(facing, Shapes.or(
+                    box(facing, 0, 0, 11, 1, 4, 15),    // left foot
+                    box(facing, 15, 0, 11, 16, 4, 15)));  // right foot
+        }
+    }
+
     private final Map<BlockState, VoxelShape> shapes;
 
     public StadiumSeatBlock(Properties properties) {
@@ -71,7 +85,8 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
         registerDefaultState(stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(UNFOLDED, false)
-                .setValue(HALF, Half.BOTTOM));
+                .setValue(HALF, Half.BOTTOM)
+                .setValue(FLOOR, false));
         shapes = precompute(this::computeShape);
     }
 
@@ -82,7 +97,7 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, UNFOLDED, HALF);
+        builder.add(FACING, UNFOLDED, HALF, FLOOR);
     }
 
     @Override
@@ -92,7 +107,8 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
 
     /** Hit box of a state on the lower half; {@link #precompute} raises it for the upper half. */
     protected VoxelShape computeShape(BlockState state) {
-        return (state.getValue(UNFOLDED) ? UNFOLDED_SHAPES : FOLDED_SHAPES).get(state.getValue(FACING));
+        VoxelShape shape = (state.getValue(UNFOLDED) ? UNFOLDED_SHAPES : FOLDED_SHAPES).get(state.getValue(FACING));
+        return state.getValue(FLOOR) ? Shapes.or(shape, FEET_SHAPES.get(state.getValue(FACING))) : shape;
     }
 
     /** Computes a shape for every state, moved up by half a block for the upper half. */
@@ -111,6 +127,15 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
+        // Clicking the top of a block stands the seat on it, facing the player.
+        if (context.getClickedFace() == Direction.UP) {
+            BlockState state = defaultBlockState()
+                    .setValue(FACING, context.getHorizontalDirection().getOpposite())
+                    .setValue(FLOOR, true);
+            if (state.canSurvive(context.getLevel(), context.getClickedPos())) {
+                return state;
+            }
+        }
         // Aiming at the upper half of the wall places the seat half a block higher, like slabs.
         double hitY = context.getClickLocation().y - context.getClickedPos().getY();
         Half half = hitY > 0.5 ? Half.TOP : Half.BOTTOM;
@@ -130,15 +155,20 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        Direction facing = state.getValue(FACING);
-        BlockPos wallPos = pos.relative(facing.getOpposite());
-        return level.getBlockState(wallPos).isFaceSturdy(level, wallPos, facing);
+        Direction support = supportDirection(state);
+        BlockPos supportPos = pos.relative(support);
+        return level.getBlockState(supportPos).isFaceSturdy(level, supportPos, support.getOpposite());
+    }
+
+    /** Direction of the block the seat is attached to: the floor below or the wall behind. */
+    private static Direction supportDirection(BlockState state) {
+        return state.getValue(FLOOR) ? Direction.DOWN : state.getValue(FACING).getOpposite();
     }
 
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
             LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        if (direction == state.getValue(FACING).getOpposite() && !state.canSurvive(level, pos)) {
+        if (direction == supportDirection(state) && !state.canSurvive(level, pos)) {
             return Blocks.AIR.defaultBlockState();
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
