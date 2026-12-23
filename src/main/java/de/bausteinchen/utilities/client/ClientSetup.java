@@ -9,6 +9,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 @EventBusSubscriber(modid = BauSteinchenUtilities.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -28,13 +29,24 @@ public final class ClientSetup {
         event.register((state, level, pos, tintIndex) -> tintIndex == 0
                         ? state.getValue(StadiumSeatBlock.COLOR).getTextureDiffuseColor()
                         : -1,
-                Registration.STADIUM_SEAT.get(), Registration.RAILED_STADIUM_SEAT.get());
+                Registration.STADIUM_SEAT.get(), Registration.RAILED_STADIUM_SEAT.get(),
+                Registration.STADIUM_STEP_SEAT.get());
     }
 
     /** Seat items always show the default color, yellow. */
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tintIndex) -> tintIndex == 0 ? DyeColor.YELLOW.getTextureDiffuseColor() : -1,
-                Registration.STADIUM_SEAT_ITEM.get(), Registration.RAILED_STADIUM_SEAT_ITEM.get());
+                Registration.STADIUM_SEAT_ITEM.get(), Registration.RAILED_STADIUM_SEAT_ITEM.get(),
+                Registration.STADIUM_STEP_SEAT_ITEM.get());
+    }
+
+    /** Lets the step seat show the texture of the block it copies (not the item, which keeps its own look). */
+    @SubscribeEvent
+    public static void wrapCopycatModels(ModelEvent.ModifyBakingResult event) {
+        event.getModels().replaceAll((location, model) ->
+                location.id().equals(Registration.STADIUM_STEP_SEAT.getId()) && !"inventory".equals(location.variant())
+                        ? new CopycatModel(model)
+                        : model);
     }
 }

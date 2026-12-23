@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "bausteinchen_utilities:stadium_seat"
+    },
+    {
+      "tag": "minecraft:stairs"
+    }
+  ],
+  "result": {
+    "id": "bausteinchen_utilities:stadium_step_seat",
+    "count": 1
+  }
+}

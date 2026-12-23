@@ -33,6 +33,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -222,10 +223,7 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
 
         Direction facing = state.getValue(FACING);
         SeatEntity seat = new SeatEntity(Registration.SEAT.get(), level);
-        seat.setPos(
-                pos.getX() + 0.5 - facing.getStepX() * SIT_OFFSET_TO_WALL,
-                pos.getY() + SEAT_SURFACE + yOffset(state) - SeatEntity.SEAT_HEIGHT,
-                pos.getZ() + 0.5 - facing.getStepZ() * SIT_OFFSET_TO_WALL);
+        seat.setPos(seatPosition(state, pos));
         seat.setYRot(facing.toYRot());
         level.addFreshEntity(seat);
 
@@ -234,6 +232,15 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
         player.setYHeadRot(facing.toYRot());
         setUnfolded(level, pos, state, true);
         return InteractionResult.CONSUME;
+    }
+
+    /** Where the seat entity is spawned when a player sits down. */
+    protected Vec3 seatPosition(BlockState state, BlockPos pos) {
+        Direction facing = state.getValue(FACING);
+        return new Vec3(
+                pos.getX() + 0.5 - facing.getStepX() * SIT_OFFSET_TO_WALL,
+                pos.getY() + SEAT_SURFACE + yOffset(state) - SeatEntity.SEAT_HEIGHT,
+                pos.getZ() + 0.5 - facing.getStepZ() * SIT_OFFSET_TO_WALL);
     }
 
     /** Folds the seat up or down and plays a matching sound. */
