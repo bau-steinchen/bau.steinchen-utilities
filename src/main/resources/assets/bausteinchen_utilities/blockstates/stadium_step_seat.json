@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_step_seat"
+    },
+    "facing=north,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_step_seat_unfolded"
+    },
+    "facing=east,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_step_seat",
+      "y": 90
+    },
+    "facing=east,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_step_seat_unfolded",
+      "y": 90
+    },
+    "facing=south,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_step_seat",
+      "y": 180
+    },
+    "facing=south,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_step_seat_unfolded",
+      "y": 180
+    },
+    "facing=west,unfolded=false": {
+      "model": "bausteinchen_utilities:block/stadium_step_seat",
+      "y": 270
+    },
+    "facing=west,unfolded=true": {
+      "model": "bausteinchen_utilities:block/stadium_step_seat_unfolded",
+      "y": 270
+    }
+  }
+}

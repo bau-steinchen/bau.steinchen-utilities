@@ -1,13 +1,16 @@
 package de.bausteinchen.utilities;
 
+import de.bausteinchen.utilities.block.CopycatBlockEntity;
 import de.bausteinchen.utilities.block.RailedStadiumSeatBlock;
 import de.bausteinchen.utilities.block.StadiumSeatBlock;
+import de.bausteinchen.utilities.block.StadiumStepSeatBlock;
 import de.bausteinchen.utilities.entity.SeatEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
@@ -20,6 +23,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class Registration {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(BauSteinchenUtilities.MOD_ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(BauSteinchenUtilities.MOD_ID);
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, BauSteinchenUtilities.MOD_ID);
     private static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(Registries.ENTITY_TYPE, BauSteinchenUtilities.MOD_ID);
 
@@ -43,6 +48,22 @@ public final class Registration {
     public static final DeferredItem<BlockItem> RAILED_STADIUM_SEAT_ITEM =
             ITEMS.registerSimpleBlockItem(RAILED_STADIUM_SEAT);
 
+    /** Stair step with a seat; the step copies the texture of another block. */
+    public static final DeferredBlock<StadiumStepSeatBlock> STADIUM_STEP_SEAT = BLOCKS.register("stadium_step_seat",
+            () -> new StadiumStepSeatBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .strength(1.5F)
+                    .sound(SoundType.STONE)
+                    .noOcclusion()));
+
+    public static final DeferredItem<BlockItem> STADIUM_STEP_SEAT_ITEM =
+            ITEMS.registerSimpleBlockItem(STADIUM_STEP_SEAT);
+
+    @SuppressWarnings("DataFlowIssue") // the data fixer type may be null for mod block entities
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatBlockEntity>> COPYCAT_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("copycat",
+                    () -> BlockEntityType.Builder.of(CopycatBlockEntity::new, STADIUM_STEP_SEAT.get()).build(null));
+
     /** Invisible entity a player rides while sitting on a seat block. */
     public static final DeferredHolder<EntityType<?>, EntityType<SeatEntity>> SEAT = ENTITY_TYPES.register("seat",
             () -> EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC)
@@ -58,6 +79,7 @@ public final class Registration {
     static void register(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
+        BLOCK_ENTITY_TYPES.register(modEventBus);
         ENTITY_TYPES.register(modEventBus);
     }
 }

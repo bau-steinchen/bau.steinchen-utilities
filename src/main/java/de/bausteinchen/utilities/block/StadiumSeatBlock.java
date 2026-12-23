@@ -7,12 +7,19 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -26,6 +33,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -36,6 +44,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * It is folded up by default, has no collision and unfolds while a player sits on it.
  * FACING is the direction a seated player looks at; the wall is behind the seat.
  * HALF TOP raises the seat by half a block, chosen by where the player aims when placing it.
+ * COLOR tints the plastic parts and is changed with dyes.
  * FLOOR stands the seat on top of a block instead of mounting it on a wall.
  * Seats need no support: they stay when the block they were placed on is removed or replaced.
  */
@@ -48,6 +57,9 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
 
     /** Placed on top of a block instead of on a wall: the seat is lowered so it rests on the block's top edge. */
     public static final BooleanProperty FLOOR = BooleanProperty.create("floor");
+
+    /** Color of the plastic parts; changed by right-clicking the seat with a dye. */
+    public static final EnumProperty<DyeColor> COLOR = EnumProperty.create("color", DyeColor.class);
 
     /** How far a floor seat is lowered, in blocks: the seat surface ends up on the block's top edge. */
     private static final double FLOOR_DROP = 6.0 / 16.0;
@@ -84,7 +96,8 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
                 .setValue(FACING, Direction.NORTH)
                 .setValue(UNFOLDED, false)
                 .setValue(HALF, Half.BOTTOM)
-                .setValue(FLOOR, false));
+                .setValue(FLOOR, false)
+                .setValue(COLOR, DyeColor.YELLOW));
         shapes = precompute(this::computeShape);
     }
 
@@ -95,7 +108,7 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, UNFOLDED, HALF, FLOOR);
+        builder.add(FACING, UNFOLDED, HALF, FLOOR, COLOR);
     }
 
     @Override
@@ -135,12 +148,14 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
+        // A dye in the off hand colors the seat right away (it is used up in setPlacedBy).
+        DyeColor dyeColor = offhandDyeColor(context.getPlayer(), context.getHand());
+        BlockState colored = defaultBlockState().setValue(COLOR, dyeColor != null ? dyeColor : DyeColor.YELLOW);
         // Clicking the top of a block stands the seat on it, facing the player.
         if (context.getClickedFace() == Direction.UP) {
-            BlockState state = defaultBlockState()
+            return colored
                     .setValue(FACING, context.getHorizontalDirection().getOpposite())
                     .setValue(FLOOR, true);
-            return state;
         }
         // Aiming at the upper half of the wall places the seat half a block higher, like slabs.
         double hitY = context.getClickLocation().y - context.getClickedPos().getY();
@@ -151,9 +166,48 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
         Direction facing = clickedFace.getAxis().isHorizontal()
                 ? clickedFace
                 : context.getHorizontalDirection().getOpposite();
-        return defaultBlockState()
+        return colored
                 .setValue(FACING, facing)
                 .setValue(HALF, half);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer,
+            ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide && placer instanceof Player player
+                && offhandDyeColor(player, InteractionHand.MAIN_HAND) != null) {
+            player.getOffhandItem().consume(1, player);
+        }
+    }
+
+    /**
+     * Color of the dye in the player's off hand when the seat is placed from the main hand,
+     * or null if there is none. Yellow dye is ignored since seats are yellow anyway.
+     */
+    @Nullable
+    private static DyeColor offhandDyeColor(@Nullable Player player, InteractionHand placingHand) {
+        if (player == null || placingHand != InteractionHand.MAIN_HAND) {
+            return null;
+        }
+        if (player.getOffhandItem().getItem() instanceof DyeItem dye && dye.getDyeColor() != DyeColor.YELLOW) {
+            return dye.getDyeColor();
+        }
+        return null;
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+            Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (!(stack.getItem() instanceof DyeItem dye) || state.getValue(COLOR) == dye.getDyeColor()) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (!level.isClientSide) {
+            level.setBlock(pos, state.setValue(COLOR, dye.getDyeColor()), Block.UPDATE_ALL);
+            level.playSound(null, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            stack.consume(1, player);
+        }
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
@@ -169,10 +223,7 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
 
         Direction facing = state.getValue(FACING);
         SeatEntity seat = new SeatEntity(Registration.SEAT.get(), level);
-        seat.setPos(
-                pos.getX() + 0.5 - facing.getStepX() * SIT_OFFSET_TO_WALL,
-                pos.getY() + SEAT_SURFACE + yOffset(state) - SeatEntity.SEAT_HEIGHT,
-                pos.getZ() + 0.5 - facing.getStepZ() * SIT_OFFSET_TO_WALL);
+        seat.setPos(seatPosition(state, pos));
         seat.setYRot(facing.toYRot());
         level.addFreshEntity(seat);
 
@@ -181,6 +232,15 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
         player.setYHeadRot(facing.toYRot());
         setUnfolded(level, pos, state, true);
         return InteractionResult.CONSUME;
+    }
+
+    /** Where the seat entity is spawned when a player sits down. */
+    protected Vec3 seatPosition(BlockState state, BlockPos pos) {
+        Direction facing = state.getValue(FACING);
+        return new Vec3(
+                pos.getX() + 0.5 - facing.getStepX() * SIT_OFFSET_TO_WALL,
+                pos.getY() + SEAT_SURFACE + yOffset(state) - SeatEntity.SEAT_HEIGHT,
+                pos.getZ() + 0.5 - facing.getStepZ() * SIT_OFFSET_TO_WALL);
     }
 
     /** Folds the seat up or down and plays a matching sound. */
