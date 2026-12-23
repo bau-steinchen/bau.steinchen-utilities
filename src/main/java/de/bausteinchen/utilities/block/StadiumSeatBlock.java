@@ -7,6 +7,7 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -14,6 +15,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
@@ -145,12 +147,14 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
+        // A dye in the off hand colors the seat right away (it is used up in setPlacedBy).
+        DyeColor dyeColor = offhandDyeColor(context.getPlayer(), context.getHand());
+        BlockState colored = defaultBlockState().setValue(COLOR, dyeColor != null ? dyeColor : DyeColor.YELLOW);
         // Clicking the top of a block stands the seat on it, facing the player.
         if (context.getClickedFace() == Direction.UP) {
-            BlockState state = defaultBlockState()
+            return colored
                     .setValue(FACING, context.getHorizontalDirection().getOpposite())
                     .setValue(FLOOR, true);
-            return state;
         }
         // Aiming at the upper half of the wall places the seat half a block higher, like slabs.
         double hitY = context.getClickLocation().y - context.getClickedPos().getY();
@@ -161,9 +165,34 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
         Direction facing = clickedFace.getAxis().isHorizontal()
                 ? clickedFace
                 : context.getHorizontalDirection().getOpposite();
-        return defaultBlockState()
+        return colored
                 .setValue(FACING, facing)
                 .setValue(HALF, half);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer,
+            ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide && placer instanceof Player player
+                && offhandDyeColor(player, InteractionHand.MAIN_HAND) != null) {
+            player.getOffhandItem().consume(1, player);
+        }
+    }
+
+    /**
+     * Color of the dye in the player's off hand when the seat is placed from the main hand,
+     * or null if there is none. Yellow dye is ignored since seats are yellow anyway.
+     */
+    @Nullable
+    private static DyeColor offhandDyeColor(@Nullable Player player, InteractionHand placingHand) {
+        if (player == null || placingHand != InteractionHand.MAIN_HAND) {
+            return null;
+        }
+        if (player.getOffhandItem().getItem() instanceof DyeItem dye && dye.getDyeColor() != DyeColor.YELLOW) {
+            return dye.getDyeColor();
+        }
+        return null;
     }
 
     @Override

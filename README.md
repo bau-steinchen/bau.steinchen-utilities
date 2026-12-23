@@ -9,7 +9,7 @@ Minecraft 1.21.1 (NeoForge) mod with extra blocks for building and decorating.
 
 Aiming at the upper half of a wall places a seat half a block higher, for flatter stands built with slabs.
 Clicking the top of a block stands a seat on it, facing you. Seats work on any block (also slopes and other partial blocks) and stay when the block they were placed on is replaced.
-Right-click a seat with a dye to recolor it (placed seats only; the item stays yellow).
+Right-click a seat with a dye to recolor it (placed seats only; the item stays yellow). A dye in the off hand is used automatically when placing a seat.
 
 ## Building
 
