@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.3](https://github.com/bau-steinchen/bau.steinchen-utilities/compare/v0.0.2...v0.0.3) (2026-12-23)
+
+
+### Features
+
+* dyeable seats and stadium step seat with copycat stair ([#7](https://github.com/bau-steinchen/bau.steinchen-utilities/issues/7)) ([5ce3f0b](https://github.com/bau-steinchen/bau.steinchen-utilities/commit/5ce3f0be52142e1d6dd2b384b497c924e3af4105cf3fe5c21d38f1199ae01301))
+
 ## [0.0.2](https://github.com/bau-steinchen/bau.steinchen-utilities/compare/v0.0.1...v0.0.2) (2026-12-21)
 
 
