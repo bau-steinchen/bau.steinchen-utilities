@@ -11,8 +11,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -36,6 +41,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * It is folded up by default, has no collision and unfolds while a player sits on it.
  * FACING is the direction a seated player looks at; the wall is behind the seat.
  * HALF TOP raises the seat by half a block, chosen by where the player aims when placing it.
+ * COLOR tints the plastic parts and is changed with dyes.
  * FLOOR stands the seat on top of a block instead of mounting it on a wall.
  * Seats need no support: they stay when the block they were placed on is removed or replaced.
  */
@@ -48,6 +54,9 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
 
     /** Placed on top of a block instead of on a wall: the seat is lowered so it rests on the block's top edge. */
     public static final BooleanProperty FLOOR = BooleanProperty.create("floor");
+
+    /** Color of the plastic parts; changed by right-clicking the seat with a dye. */
+    public static final EnumProperty<DyeColor> COLOR = EnumProperty.create("color", DyeColor.class);
 
     /** How far a floor seat is lowered, in blocks: the seat surface ends up on the block's top edge. */
     private static final double FLOOR_DROP = 6.0 / 16.0;
@@ -84,7 +93,8 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
                 .setValue(FACING, Direction.NORTH)
                 .setValue(UNFOLDED, false)
                 .setValue(HALF, Half.BOTTOM)
-                .setValue(FLOOR, false));
+                .setValue(FLOOR, false)
+                .setValue(COLOR, DyeColor.YELLOW));
         shapes = precompute(this::computeShape);
     }
 
@@ -95,7 +105,7 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, UNFOLDED, HALF, FLOOR);
+        builder.add(FACING, UNFOLDED, HALF, FLOOR, COLOR);
     }
 
     @Override
@@ -154,6 +164,20 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
         return defaultBlockState()
                 .setValue(FACING, facing)
                 .setValue(HALF, half);
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+            Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (!(stack.getItem() instanceof DyeItem dye) || state.getValue(COLOR) == dye.getDyeColor()) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (!level.isClientSide) {
+            level.setBlock(pos, state.setValue(COLOR, dye.getDyeColor()), Block.UPDATE_ALL);
+            level.playSound(null, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            stack.consume(1, player);
+        }
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
