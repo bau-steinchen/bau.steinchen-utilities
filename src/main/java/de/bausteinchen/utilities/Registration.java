@@ -1,6 +1,7 @@
 package de.bausteinchen.utilities;
 
 import de.bausteinchen.utilities.block.CopycatBlockEntity;
+import de.bausteinchen.utilities.block.PaddedStadiumSeatBlock;
 import de.bausteinchen.utilities.block.RailedStadiumSeatBlock;
 import de.bausteinchen.utilities.block.StadiumSeatBlock;
 import de.bausteinchen.utilities.block.StadiumStepSeatBlock;
@@ -47,6 +48,17 @@ public final class Registration {
 
     public static final DeferredItem<BlockItem> RAILED_STADIUM_SEAT_ITEM =
             ITEMS.registerSimpleBlockItem(RAILED_STADIUM_SEAT);
+
+    /** Seat with thick cushions and armrests that are shared between neighboring seats. */
+    public static final DeferredBlock<PaddedStadiumSeatBlock> PADDED_STADIUM_SEAT = BLOCKS.register("padded_stadium_seat",
+            () -> new PaddedStadiumSeatBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .strength(1.0F)
+                    .sound(SoundType.METAL)
+                    .noCollission()));
+
+    public static final DeferredItem<BlockItem> PADDED_STADIUM_SEAT_ITEM =
+            ITEMS.registerSimpleBlockItem(PADDED_STADIUM_SEAT);
 
     /** Stair step with a seat; the step copies the texture of another block. */
     public static final DeferredBlock<StadiumStepSeatBlock> STADIUM_STEP_SEAT = BLOCKS.register("stadium_step_seat",
