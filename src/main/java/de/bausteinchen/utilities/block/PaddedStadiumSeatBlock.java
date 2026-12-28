@@ -6,6 +6,7 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -70,7 +71,12 @@ public class PaddedStadiumSeatBlock extends StadiumSeatBlock {
 
     @Override
     protected VoxelShape computeShape(BlockState state) {
-        return (state.getValue(FLOOR) ? SEAT_WITH_FOOT_SHAPES : SEAT_SHAPES).get(state.getValue(FACING));
+        Direction facing = state.getValue(FACING);
+        return state.getValue(FLOOR) ? seatWithFootShape(facing) : SEAT_SHAPES.get(facing);
+    }
+
+    protected static VoxelShape seatWithFootShape(Direction facing) {
+        return SEAT_WITH_FOOT_SHAPES.get(facing);
     }
 
     @Override
@@ -86,9 +92,7 @@ public class PaddedStadiumSeatBlock extends StadiumSeatBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockState state = super.getStateForPlacement(context);
-        BlockPos rightPos = context.getClickedPos().relative(rightSide(state));
-        return state.setValue(SHARED_ARMREST, sharesArmrest(state, context.getLevel().getBlockState(rightPos)));
+        return withSharedArmrest(super.getStateForPlacement(context), context.getLevel(), context.getClickedPos());
     }
 
     @Override
@@ -97,6 +101,12 @@ public class PaddedStadiumSeatBlock extends StadiumSeatBlock {
         return direction == rightSide(state)
                 ? state.setValue(SHARED_ARMREST, sharesArmrest(state, neighborState))
                 : state;
+    }
+
+    /** Sets SHARED_ARMREST depending on the block to the right of the given position. */
+    protected BlockState withSharedArmrest(BlockState state, BlockGetter level, BlockPos pos) {
+        BlockState rightNeighbor = level.getBlockState(pos.relative(rightSide(state)));
+        return state.setValue(SHARED_ARMREST, sharesArmrest(state, rightNeighbor));
     }
 
     private static Direction rightSide(BlockState state) {

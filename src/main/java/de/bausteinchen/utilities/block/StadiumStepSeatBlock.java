@@ -4,22 +4,16 @@ import com.mojang.serialization.MapCodec;
 import de.bausteinchen.utilities.entity.SeatEntity;
 import java.util.EnumMap;
 import java.util.Map;
-import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.phys.BlockHitResult;
@@ -34,7 +28,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * The seat is centered in the block with its surface on the upper half; the backrest leans on the step's riser.
  * FACING is the direction a seated player looks at (towards the placing player).
  */
-public class StadiumStepSeatBlock extends StadiumSeatBlock implements EntityBlock {
+public class StadiumStepSeatBlock extends StadiumSeatBlock implements CopycatBlock {
     public static final MapCodec<StadiumStepSeatBlock> CODEC = simpleCodec(StadiumStepSeatBlock::new);
 
     /** Height of the unfolded seat surface, in blocks. */
@@ -100,53 +94,17 @@ public class StadiumStepSeatBlock extends StadiumSeatBlock implements EntityBloc
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hitResult) {
-        BlockState material = materialOf(stack, level, pos);
-        if (material == null || !(level.getBlockEntity(pos) instanceof CopycatBlockEntity copycat)
-                || material.equals(copycat.getMaterial())) {
-            // Not a usable block: dyes and sitting are handled as for the other seats.
-            return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
-        }
-        if (!level.isClientSide) {
-            dropMaterial(level, pos, copycat);
-            copycat.setMaterial(material);
-            level.playSound(null, pos, material.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
-            stack.consume(1, player);
-        }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    /** The block an item would give the step, or null if it is not a plain full block. */
-    @Nullable
-    private BlockState materialOf(ItemStack stack, Level level, BlockPos pos) {
-        if (!(stack.getItem() instanceof BlockItem blockItem)) {
-            return null;
-        }
-        Block block = blockItem.getBlock();
-        BlockState material = block.defaultBlockState();
-        if (block instanceof EntityBlock || !material.isCollisionShapeFullBlock(level, pos)) {
-            return null;
-        }
-        return material;
+        // Not a usable block: dyes and sitting are handled as for the other seats.
+        return CopycatBlock.applyMaterial(stack, level, pos, player)
+                ? ItemInteractionResult.sidedSuccess(level.isClientSide)
+                : super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof CopycatBlockEntity copycat) {
-            dropMaterial(level, pos, copycat);
+        if (!state.is(newState.getBlock())) {
+            CopycatBlock.dropMaterial(level, pos);
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
-    }
-
-    /** Gives back the block that was used as texture. */
-    private static void dropMaterial(Level level, BlockPos pos, CopycatBlockEntity copycat) {
-        BlockState material = copycat.getMaterial();
-        if (material != null) {
-            popResource(level, pos, new ItemStack(material.getBlock()));
-        }
-    }
-
-    @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new CopycatBlockEntity(pos, state);
     }
 }

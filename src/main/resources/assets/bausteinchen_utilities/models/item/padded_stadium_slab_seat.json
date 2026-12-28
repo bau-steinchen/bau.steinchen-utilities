@@ -1,0 +1,22 @@
+{
+  "parent": "bausteinchen_utilities:block/padded_stadium_slab_seat",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -2.5,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

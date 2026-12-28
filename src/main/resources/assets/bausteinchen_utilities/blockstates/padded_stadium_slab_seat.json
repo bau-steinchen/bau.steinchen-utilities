@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,shared_armrest=false": {
+      "model": "bausteinchen_utilities:block/padded_stadium_slab_seat"
+    },
+    "facing=north,shared_armrest=true": {
+      "model": "bausteinchen_utilities:block/padded_stadium_slab_seat_shared_armrest"
+    },
+    "facing=east,shared_armrest=false": {
+      "model": "bausteinchen_utilities:block/padded_stadium_slab_seat",
+      "y": 90
+    },
+    "facing=east,shared_armrest=true": {
+      "model": "bausteinchen_utilities:block/padded_stadium_slab_seat_shared_armrest",
+      "y": 90
+    },
+    "facing=south,shared_armrest=false": {
+      "model": "bausteinchen_utilities:block/padded_stadium_slab_seat",
+      "y": 180
+    },
+    "facing=south,shared_armrest=true": {
+      "model": "bausteinchen_utilities:block/padded_stadium_slab_seat_shared_armrest",
+      "y": 180
+    },
+    "facing=west,shared_armrest=false": {
+      "model": "bausteinchen_utilities:block/padded_stadium_slab_seat",
+      "y": 270
+    },
+    "facing=west,shared_armrest=true": {
+      "model": "bausteinchen_utilities:block/padded_stadium_slab_seat_shared_armrest",
+      "y": 270
+    }
+  }
+}

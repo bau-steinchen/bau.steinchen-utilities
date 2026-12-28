@@ -3,5 +3,6 @@
   "entity.bausteinchen_utilities.seat": "Seat",
   "block.bausteinchen_utilities.railed_stadium_seat": "Railed Stadium Seat",
   "block.bausteinchen_utilities.stadium_step_seat": "Stadium Step Seat",
-  "block.bausteinchen_utilities.padded_stadium_seat": "Padded Stadium Seat"
+  "block.bausteinchen_utilities.padded_stadium_seat": "Padded Stadium Seat",
+  "block.bausteinchen_utilities.padded_stadium_slab_seat": "Padded Stadium Slab Seat"
 }

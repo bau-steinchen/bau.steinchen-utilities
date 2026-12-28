@@ -19,6 +19,7 @@ public class BauSteinchenUtilities {
             event.accept(Registration.STADIUM_SEAT_ITEM.get());
             event.accept(Registration.RAILED_STADIUM_SEAT_ITEM.get());
             event.accept(Registration.PADDED_STADIUM_SEAT_ITEM.get());
+            event.accept(Registration.PADDED_STADIUM_SLAB_SEAT_ITEM.get());
             event.accept(Registration.STADIUM_STEP_SEAT_ITEM.get());
         }
     }
