@@ -6,7 +6,7 @@ Minecraft 1.21.1 (NeoForge) mod with extra blocks for building and decorating.
 
 - **Stadium Seat**: folding seat mounted on the side of a block. Players walk through it; right-click to fold it down and sit.
 - **Railed Stadium Seat**: the same seat with a railing behind it. The railing blocks movement like a fence.
-- **Padded Stadium Seat**: a seat with thick cushions and armrests. Seats next to each other (same direction and height) share the armrest between them.
+- **Padded Stadium Seat**: an armchair with thick cushions and armrests that does not fold up. Placed on top of a block it stands on a foot, with the seat at half a block. Seats next to each other (same direction and height) share the armrest between them.
 - **Stadium Step Seat**: a stair step with a seat on it for building stands. Right-click it with a full block to give the step that block's texture (copycat); the block is given back when the step is broken or gets another texture.
 
 Aiming at the upper half of a wall places a seat half a block higher, for flatter stands built with slabs.

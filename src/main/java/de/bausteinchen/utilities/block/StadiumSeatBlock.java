@@ -135,7 +135,7 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
     }
 
     /** Vertical offset of a state's model compared to a wall seat on the lower half, in blocks. */
-    private static double yOffset(BlockState state) {
+    protected double yOffset(BlockState state) {
         if (state.getValue(FLOOR)) {
             return -FLOOR_DROP;
         }
@@ -244,7 +244,7 @@ public class StadiumSeatBlock extends HorizontalDirectionalBlock {
     }
 
     /** Folds the seat up or down and plays a matching sound. */
-    public static void setUnfolded(Level level, BlockPos pos, BlockState state, boolean unfolded) {
+    public void setUnfolded(Level level, BlockPos pos, BlockState state, boolean unfolded) {
         if (state.getValue(UNFOLDED) == unfolded) {
             return;
         }

@@ -2,73 +2,72 @@
   "parent": "block/block",
   "textures": {
     "particle": "bausteinchen_utilities:block/padded_stadium_seat",
-    "seat": "bausteinchen_utilities:block/padded_stadium_seat",
-    "frame": "bausteinchen_utilities:block/stadium_seat_frame"
+    "frame": "bausteinchen_utilities:block/padded_stadium_seat_frame"
   },
   "elements": [
     {
       "from": [
-        15,
-        -2,
-        6
+        3,
+        0,
+        3
       ],
       "to": [
-        17,
-        7,
-        16
+        13,
+        1,
+        13
       ],
       "faces": {
         "north": {
           "uv": [
-            0,
             3,
-            2,
-            12
+            15,
+            13,
+            16
           ],
           "texture": "#frame"
         },
         "east": {
           "uv": [
-            0,
             3,
-            10,
-            12
+            15,
+            13,
+            16
           ],
           "texture": "#frame"
         },
         "south": {
           "uv": [
-            14,
             3,
-            16,
-            12
+            15,
+            13,
+            16
           ],
           "texture": "#frame"
         },
         "west": {
           "uv": [
-            6,
             3,
-            16,
-            12
+            15,
+            13,
+            16
           ],
           "texture": "#frame"
         },
         "up": {
           "uv": [
-            14,
-            6,
-            16,
-            16
+            3,
+            3,
+            13,
+            13
           ],
           "texture": "#frame"
         },
         "down": {
           "uv": [
-            14,
-            0,
-            16,
-            10
+            3,
+            3,
+            13,
+            13
           ],
           "texture": "#frame"
         }
@@ -76,67 +75,67 @@
     },
     {
       "from": [
-        15,
-        7,
-        2
+        5,
+        1,
+        5
       ],
       "to": [
-        17,
-        9,
-        13
+        11,
+        4,
+        11
       ],
       "faces": {
         "north": {
           "uv": [
-            0,
-            1,
-            2,
-            3
+            5,
+            12,
+            11,
+            15
           ],
           "texture": "#frame"
         },
         "east": {
           "uv": [
-            3,
-            1,
-            14,
-            3
+            5,
+            12,
+            11,
+            15
           ],
           "texture": "#frame"
         },
         "south": {
           "uv": [
-            14,
-            1,
-            16,
-            3
+            5,
+            12,
+            11,
+            15
           ],
           "texture": "#frame"
         },
         "west": {
           "uv": [
-            2,
-            1,
-            13,
-            3
+            5,
+            12,
+            11,
+            15
           ],
           "texture": "#frame"
         },
         "up": {
           "uv": [
-            14,
-            2,
-            16,
-            13
+            5,
+            5,
+            11,
+            11
           ],
           "texture": "#frame"
         },
         "down": {
           "uv": [
-            14,
-            3,
-            16,
-            14
+            5,
+            5,
+            11,
+            11
           ],
           "texture": "#frame"
         }
