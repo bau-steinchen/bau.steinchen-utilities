@@ -1,7 +1,10 @@
 package de.bausteinchen.utilities;
 
 import de.bausteinchen.utilities.block.CopycatBlockEntity;
+import de.bausteinchen.utilities.block.FloodlightBeamBlock;
 import de.bausteinchen.utilities.block.RailedStadiumSeatBlock;
+import de.bausteinchen.utilities.block.StadiumFloodlightBlock;
+import de.bausteinchen.utilities.block.StadiumFloodlightBlockEntity;
 import de.bausteinchen.utilities.block.StadiumSeatBlock;
 import de.bausteinchen.utilities.block.StadiumStepSeatBlock;
 import de.bausteinchen.utilities.entity.SeatEntity;
@@ -13,6 +16,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -63,6 +67,34 @@ public final class Registration {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatBlockEntity>> COPYCAT_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("copycat",
                     () -> BlockEntityType.Builder.of(CopycatBlockEntity::new, STADIUM_STEP_SEAT.get()).build(null));
+
+    /** Lamp panel whose light reaches about 30 blocks. */
+    public static final DeferredBlock<StadiumFloodlightBlock> STADIUM_FLOODLIGHT = BLOCKS.register("stadium_floodlight",
+            () -> new StadiumFloodlightBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(1.5F)
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> 15)
+                    .noOcclusion()));
+
+    public static final DeferredItem<BlockItem> STADIUM_FLOODLIGHT_ITEM =
+            ITEMS.registerSimpleBlockItem(STADIUM_FLOODLIGHT);
+
+    /** Invisible light source that floodlights place in their beam; has no item. */
+    public static final DeferredBlock<FloodlightBeamBlock> FLOODLIGHT_BEAM = BLOCKS.register("floodlight_beam",
+            () -> new FloodlightBeamBlock(BlockBehaviour.Properties.of()
+                    .lightLevel(state -> 15)
+                    .replaceable()
+                    .noCollission()
+                    .noOcclusion()
+                    .noLootTable()
+                    .pushReaction(PushReaction.DESTROY)));
+
+    @SuppressWarnings("DataFlowIssue") // the data fixer type may be null for mod block entities
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StadiumFloodlightBlockEntity>>
+            STADIUM_FLOODLIGHT_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register("stadium_floodlight",
+                    () -> BlockEntityType.Builder.of(StadiumFloodlightBlockEntity::new, STADIUM_FLOODLIGHT.get())
+                            .build(null));
 
     /** Invisible entity a player rides while sitting on a seat block. */
     public static final DeferredHolder<EntityType<?>, EntityType<SeatEntity>> SEAT = ENTITY_TYPES.register("seat",

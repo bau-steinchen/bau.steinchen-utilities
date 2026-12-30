@@ -1,4 +1,6 @@
 {
+  "block.bausteinchen_utilities.stadium_floodlight": "Stadium Floodlight",
+  "block.bausteinchen_utilities.floodlight_beam": "Floodlight Beam",
   "block.bausteinchen_utilities.stadium_seat": "Stadium Seat",
   "entity.bausteinchen_utilities.seat": "Seat",
   "block.bausteinchen_utilities.railed_stadium_seat": "Railed Stadium Seat",

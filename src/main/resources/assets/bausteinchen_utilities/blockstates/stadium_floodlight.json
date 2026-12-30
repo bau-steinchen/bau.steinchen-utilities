@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bausteinchen_utilities:block/stadium_floodlight"
+    },
+    "facing=east": {
+      "model": "bausteinchen_utilities:block/stadium_floodlight",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bausteinchen_utilities:block/stadium_floodlight",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bausteinchen_utilities:block/stadium_floodlight",
+      "y": 270
+    }
+  }
+}
