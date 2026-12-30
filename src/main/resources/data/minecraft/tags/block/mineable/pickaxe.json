@@ -3,6 +3,8 @@
     "bausteinchen_utilities:stadium_floodlight",
     "bausteinchen_utilities:stadium_seat",
     "bausteinchen_utilities:railed_stadium_seat",
-    "bausteinchen_utilities:stadium_step_seat"
+    "bausteinchen_utilities:stadium_step_seat",
+    "bausteinchen_utilities:padded_stadium_seat",
+    "bausteinchen_utilities:padded_stadium_slab_seat"
   ]
 }

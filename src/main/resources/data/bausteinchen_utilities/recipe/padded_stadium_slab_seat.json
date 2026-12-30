@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "bausteinchen_utilities:padded_stadium_seat"
+    },
+    {
+      "tag": "minecraft:slabs"
+    }
+  ],
+  "result": {
+    "id": "bausteinchen_utilities:padded_stadium_slab_seat",
+    "count": 1
+  }
+}
