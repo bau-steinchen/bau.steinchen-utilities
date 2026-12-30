@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4](https://github.com/bau-steinchen/bau.steinchen-utilities/compare/v0.0.3...v0.0.4) (2026-12-30)
+
+
+### Features
+
+* add padded stadium seats with shared armrests ([#9](https://github.com/bau-steinchen/bau.steinchen-utilities/issues/9)) ([11d09e5](https://github.com/bau-steinchen/bau.steinchen-utilities/commit/11d09e55afb176c46e15572dfe836a9ccfa65d5f3b6d3eeb86894c090454eb56))
+* add stadium floodlight with a 30 block reach ([#10](https://github.com/bau-steinchen/bau.steinchen-utilities/issues/10)) ([ac00faa](https://github.com/bau-steinchen/bau.steinchen-utilities/commit/ac00faa03f1e493f52882b6d3a7904a9dddab60085add9f1c938703cec77c925))
+
 ## [0.0.3](https://github.com/bau-steinchen/bau.steinchen-utilities/compare/v0.0.2...v0.0.3) (2026-12-23)
 
 
