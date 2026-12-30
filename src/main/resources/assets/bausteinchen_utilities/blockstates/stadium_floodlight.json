@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
+    "arm=true,facing=north": {
       "model": "bausteinchen_utilities:block/stadium_floodlight"
     },
-    "facing=east": {
+    "arm=true,facing=east": {
       "model": "bausteinchen_utilities:block/stadium_floodlight",
       "y": 90
     },
-    "facing=south": {
+    "arm=true,facing=south": {
       "model": "bausteinchen_utilities:block/stadium_floodlight",
       "y": 180
     },
-    "facing=west": {
+    "arm=true,facing=west": {
       "model": "bausteinchen_utilities:block/stadium_floodlight",
+      "y": 270
+    },
+    "arm=false,facing=north": {
+      "model": "bausteinchen_utilities:block/stadium_floodlight_panel"
+    },
+    "arm=false,facing=east": {
+      "model": "bausteinchen_utilities:block/stadium_floodlight_panel",
+      "y": 90
+    },
+    "arm=false,facing=south": {
+      "model": "bausteinchen_utilities:block/stadium_floodlight_panel",
+      "y": 180
+    },
+    "arm=false,facing=west": {
+      "model": "bausteinchen_utilities:block/stadium_floodlight_panel",
       "y": 270
     }
   }

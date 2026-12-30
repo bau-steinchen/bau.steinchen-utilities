@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -30,15 +31,20 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class StadiumFloodlightBlock extends HorizontalDirectionalBlock implements EntityBlock {
     public static final MapCodec<StadiumFloodlightBlock> CODEC = simpleCodec(StadiumFloodlightBlock::new);
 
-    private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Map.of(
-            Direction.NORTH, Shapes.or(Block.box(0, 0, 6, 16, 16, 10), Block.box(6, 6, 10, 10, 10, 16)),
-            Direction.SOUTH, Shapes.or(Block.box(0, 0, 6, 16, 16, 10), Block.box(6, 6, 0, 10, 10, 6)),
-            Direction.EAST, Shapes.or(Block.box(6, 0, 0, 10, 16, 16), Block.box(0, 6, 6, 6, 10, 10)),
-            Direction.WEST, Shapes.or(Block.box(6, 0, 0, 10, 16, 16), Block.box(10, 6, 6, 16, 10, 10))));
+    /** Mounting arm at the back; left out when the floodlight was placed against another one. */
+    public static final BooleanProperty ARM = BooleanProperty.create("arm");
+
+    private static final VoxelShape PANEL_Z = Block.box(0, 0, 6, 16, 16, 10);
+    private static final VoxelShape PANEL_X = Block.box(6, 0, 0, 10, 16, 16);
+    private static final Map<Direction, VoxelShape> SHAPES_WITH_ARM = new EnumMap<>(Map.of(
+            Direction.NORTH, Shapes.or(PANEL_Z, Block.box(6, 6, 10, 10, 10, 16)),
+            Direction.SOUTH, Shapes.or(PANEL_Z, Block.box(6, 6, 0, 10, 10, 6)),
+            Direction.EAST, Shapes.or(PANEL_X, Block.box(0, 6, 6, 6, 10, 10)),
+            Direction.WEST, Shapes.or(PANEL_X, Block.box(10, 6, 6, 16, 10, 10))));
 
     public StadiumFloodlightBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ARM, true));
     }
 
     @Override
@@ -48,18 +54,28 @@ public class StadiumFloodlightBlock extends HorizontalDirectionalBlock implement
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, ARM);
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPES.get(state.getValue(FACING));
+        Direction facing = state.getValue(FACING);
+        if (state.getValue(ARM)) {
+            return SHAPES_WITH_ARM.get(facing);
+        }
+        return facing.getAxis() == Direction.Axis.Z ? PANEL_Z : PANEL_X;
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        // On a wall the lamps point away from it, otherwise towards the player.
         Direction clickedFace = context.getClickedFace();
+        // Against another floodlight: continue its panel, with the same direction and without an arm.
+        BlockState clicked = context.getLevel()
+                .getBlockState(context.getClickedPos().relative(clickedFace.getOpposite()));
+        if (clicked.is(this)) {
+            return clicked.setValue(ARM, false);
+        }
+        // On a wall the lamps point away from it, otherwise towards the player.
         return defaultBlockState().setValue(FACING, clickedFace.getAxis().isHorizontal()
                 ? clickedFace
                 : context.getHorizontalDirection().getOpposite());
