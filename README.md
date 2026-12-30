@@ -4,6 +4,7 @@ Minecraft 1.21.1 (NeoForge) mod with extra blocks for building and decorating.
 
 ## Blocks
 
+- **Stadium Floodlight**: lamp panel that lights up an area about 30 blocks long and wide in front of it, from straight ahead to steeply down. Minecraft caps light at level 15, so the floodlight places invisible light sources in its beam. They only replace air, stop at solid blocks and disappear when the floodlight is broken. Mount it on a wall or put it on a mast; placing one against another continues the panel, with the same direction and without the mounting arm.
 - **Stadium Seat**: folding seat mounted on the side of a block. Players walk through it; right-click to fold it down and sit.
 - **Railed Stadium Seat**: the same seat with a railing behind it. The railing blocks movement like a fence.
 - **Padded Stadium Seat**: an armchair with thick cushions and armrests that does not fold up. Placed on top of a block it stands on a foot, with the seat at half a block. Seats next to each other (same direction and height) share the armrest between them.
