@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "decorations",
+  "ingredients": [
+    {
+      "item": "bausteinchen_utilities:stadium_seat"
+    },
+    {
+      "tag": "minecraft:wool"
+    }
+  ],
+  "result": {
+    "id": "bausteinchen_utilities:padded_stadium_seat",
+    "count": 1
+  }
+}

@@ -38,10 +38,10 @@ public class SeatEntity extends Entity {
             return;
         }
         BlockState state = level().getBlockState(blockPosition());
-        boolean onSeat = state.getBlock() instanceof StadiumSeatBlock;
-        if (getPassengers().isEmpty() || !onSeat) {
-            if (onSeat) {
-                StadiumSeatBlock.setUnfolded(level(), blockPosition(), state, false);
+        StadiumSeatBlock seat = state.getBlock() instanceof StadiumSeatBlock block ? block : null;
+        if (getPassengers().isEmpty() || seat == null) {
+            if (seat != null) {
+                seat.setUnfolded(level(), blockPosition(), state, false);
             }
             discard();
         }

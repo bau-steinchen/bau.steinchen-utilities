@@ -1,0 +1,207 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "half": "bottom"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "bottom",
+        "shared_armrest": "false"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_right_armrest"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "top"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_top"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "top",
+        "shared_armrest": "false"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_right_armrest_top"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "floor": "true"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_foot"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "bottom"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "bottom",
+        "shared_armrest": "false"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_right_armrest",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "top"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_top",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "top",
+        "shared_armrest": "false"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_right_armrest_top",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "floor": "true"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_foot",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "bottom"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "bottom",
+        "shared_armrest": "false"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_right_armrest",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "top"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_top",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "top",
+        "shared_armrest": "false"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_right_armrest_top",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "floor": "true"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_foot",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "bottom"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "bottom",
+        "shared_armrest": "false"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_right_armrest",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "top"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_top",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "top",
+        "shared_armrest": "false"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_right_armrest_top",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "floor": "true"
+      },
+      "apply": {
+        "model": "bausteinchen_utilities:block/padded_stadium_seat_foot",
+        "y": 270
+      }
+    }
+  ]
+}

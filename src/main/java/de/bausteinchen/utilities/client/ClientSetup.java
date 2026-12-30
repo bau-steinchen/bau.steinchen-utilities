@@ -2,8 +2,10 @@ package de.bausteinchen.utilities.client;
 
 import de.bausteinchen.utilities.BauSteinchenUtilities;
 import de.bausteinchen.utilities.Registration;
+import de.bausteinchen.utilities.block.CopycatBlock;
 import de.bausteinchen.utilities.block.StadiumSeatBlock;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.DyeColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -30,7 +32,8 @@ public final class ClientSetup {
                         ? state.getValue(StadiumSeatBlock.COLOR).getTextureDiffuseColor()
                         : -1,
                 Registration.STADIUM_SEAT.get(), Registration.RAILED_STADIUM_SEAT.get(),
-                Registration.STADIUM_STEP_SEAT.get());
+                Registration.STADIUM_STEP_SEAT.get(), Registration.PADDED_STADIUM_SEAT.get(),
+                Registration.PADDED_STADIUM_SLAB_SEAT.get());
     }
 
     /** Seat items always show the default color, yellow. */
@@ -38,14 +41,16 @@ public final class ClientSetup {
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tintIndex) -> tintIndex == 0 ? DyeColor.YELLOW.getTextureDiffuseColor() : -1,
                 Registration.STADIUM_SEAT_ITEM.get(), Registration.RAILED_STADIUM_SEAT_ITEM.get(),
-                Registration.STADIUM_STEP_SEAT_ITEM.get());
+                Registration.STADIUM_STEP_SEAT_ITEM.get(), Registration.PADDED_STADIUM_SEAT_ITEM.get(),
+                Registration.PADDED_STADIUM_SLAB_SEAT_ITEM.get());
     }
 
-    /** Lets the step seat show the texture of the block it copies (not the item, which keeps its own look). */
+    /** Lets copycat blocks show the texture of the block they copy (not the items, which keep their own look). */
     @SubscribeEvent
     public static void wrapCopycatModels(ModelEvent.ModifyBakingResult event) {
         event.getModels().replaceAll((location, model) ->
-                location.id().equals(Registration.STADIUM_STEP_SEAT.getId()) && !"inventory".equals(location.variant())
+                BuiltInRegistries.BLOCK.get(location.id()) instanceof CopycatBlock
+                        && !"inventory".equals(location.variant())
                         ? new CopycatModel(model)
                         : model);
     }

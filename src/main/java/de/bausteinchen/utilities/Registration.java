@@ -1,6 +1,8 @@
 package de.bausteinchen.utilities;
 
 import de.bausteinchen.utilities.block.CopycatBlockEntity;
+import de.bausteinchen.utilities.block.PaddedStadiumSeatBlock;
+import de.bausteinchen.utilities.block.PaddedStadiumSlabSeatBlock;
 import de.bausteinchen.utilities.block.RailedStadiumSeatBlock;
 import de.bausteinchen.utilities.block.StadiumSeatBlock;
 import de.bausteinchen.utilities.block.StadiumStepSeatBlock;
@@ -48,6 +50,17 @@ public final class Registration {
     public static final DeferredItem<BlockItem> RAILED_STADIUM_SEAT_ITEM =
             ITEMS.registerSimpleBlockItem(RAILED_STADIUM_SEAT);
 
+    /** Seat with thick cushions and armrests that are shared between neighboring seats. */
+    public static final DeferredBlock<PaddedStadiumSeatBlock> PADDED_STADIUM_SEAT = BLOCKS.register("padded_stadium_seat",
+            () -> new PaddedStadiumSeatBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .strength(1.0F)
+                    .sound(SoundType.METAL)
+                    .noCollission()));
+
+    public static final DeferredItem<BlockItem> PADDED_STADIUM_SEAT_ITEM =
+            ITEMS.registerSimpleBlockItem(PADDED_STADIUM_SEAT);
+
     /** Stair step with a seat; the step copies the texture of another block. */
     public static final DeferredBlock<StadiumStepSeatBlock> STADIUM_STEP_SEAT = BLOCKS.register("stadium_step_seat",
             () -> new StadiumStepSeatBlock(BlockBehaviour.Properties.of()
@@ -59,10 +72,23 @@ public final class Registration {
     public static final DeferredItem<BlockItem> STADIUM_STEP_SEAT_ITEM =
             ITEMS.registerSimpleBlockItem(STADIUM_STEP_SEAT);
 
+    /** Padded seat on a slab; the slab copies the texture of another block. */
+    public static final DeferredBlock<PaddedStadiumSlabSeatBlock> PADDED_STADIUM_SLAB_SEAT =
+            BLOCKS.register("padded_stadium_slab_seat",
+                    () -> new PaddedStadiumSlabSeatBlock(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.STONE)
+                            .strength(1.5F)
+                            .sound(SoundType.STONE)
+                            .noOcclusion()));
+
+    public static final DeferredItem<BlockItem> PADDED_STADIUM_SLAB_SEAT_ITEM =
+            ITEMS.registerSimpleBlockItem(PADDED_STADIUM_SLAB_SEAT);
+
     @SuppressWarnings("DataFlowIssue") // the data fixer type may be null for mod block entities
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatBlockEntity>> COPYCAT_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("copycat",
-                    () -> BlockEntityType.Builder.of(CopycatBlockEntity::new, STADIUM_STEP_SEAT.get()).build(null));
+                    () -> BlockEntityType.Builder.of(CopycatBlockEntity::new,
+                            STADIUM_STEP_SEAT.get(), PADDED_STADIUM_SLAB_SEAT.get()).build(null));
 
     /** Invisible entity a player rides while sitting on a seat block. */
     public static final DeferredHolder<EntityType<?>, EntityType<SeatEntity>> SEAT = ENTITY_TYPES.register("seat",
